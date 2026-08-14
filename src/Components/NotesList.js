@@ -15,7 +15,6 @@ const NotesList = () => {
   const fetchNotes = async () => {
     try {
       const fetchedNotes = await getNotes();
-      console.log('Fetched Notes:', fetchedNotes);
       if (Array.isArray(fetchedNotes)) {
         setNotes(fetchedNotes);
       } else {
@@ -48,15 +47,10 @@ const NotesList = () => {
 
   const handleStrikeThrough = async (id) => {
     try {
-      const updatedNotes = notes.map(note => 
-        note.noteId === id 
-          ? { ...note, strikethrough: !note.strikethrough } 
-          : note
-      );
-      
-      setNotes(updatedNotes);
-
-      await updateNoteStrikeThrough(id, !notes.find(note => note.noteId === id).strikethrough);
+      const note = notes.find(n => n.noteId === id);
+      const newStrikethrough = !note.strikethrough;
+      setNotes(prev => prev.map(n => n.noteId === id ? { ...n, strikethrough: newStrikethrough } : n));
+      await updateNoteStrikeThrough(id, newStrikethrough);
     } catch (err) {
       setError('Error updating note. Please try again.');
       console.error(err);

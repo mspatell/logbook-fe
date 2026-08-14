@@ -1,6 +1,12 @@
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL;
+const API_BASE_URL = (() => {
+  const url = process.env.REACT_APP_API_BASE_URL;
+  if (!url) throw new Error('REACT_APP_API_BASE_URL is not defined');
+  const parsed = new URL(url);
+  if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('Invalid API URL protocol');
+  return parsed.origin;
+})();
 
 export const getNotes = async () => {
   try {
