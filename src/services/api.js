@@ -5,7 +5,7 @@ const API_BASE_URL = (() => {
   if (!url) throw new Error('REACT_APP_API_BASE_URL is not defined');
   const parsed = new URL(url);
   if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error('Invalid API URL protocol');
-  return parsed.origin;
+  return url.replace(/\/+$/, '');
 })();
 
 export const getNotes = async () => {
