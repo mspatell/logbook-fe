@@ -1,19 +1,17 @@
 import React from 'react';
-import NotesList from './Components/NotesList';
-import CreateNote from './Components/CreateNote';
-import './styles.css';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Home from './pages/Home';
+import CreateNote from './pages/CreateNote';
+import EditNote from './pages/EditNote';
 
-const App = () => {
-  return (
-    <div className="app-container">
-      <div className="create-note-section">
-        <CreateNote />
-      </div>
-      <div className="notes-list-section">
-        <NotesList />
-      </div>
-    </div>
-  );
-};
+const App = () => (
+  <BrowserRouter>
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/create" element={<CreateNote />} />
+      <Route path="/edit/:id" element={<EditNote />} />
+    </Routes>
+  </BrowserRouter>
+);
 
 export default App;
