@@ -1,31 +1,9 @@
-:root {
-  --primary-color: #007bff;
-  --primary-hover-color: #0056b3;
-  --delete-color: #dc3545;
-  --delete-hover-color: #c82333;
-  --warn-color: #ffc107;
-  --warn-hover-color: #e0a800;
-  --text-color: #333;
-  --table-header-bg: #f4f4f4;
-  --border-radius: 5px;
-  --container-max-width: 1200px;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  color: var(--text-color);
-  background-color: #f5f5f5;
-}
-
 .container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   padding: 20px;
-  max-width: var(--container-max-width);
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -34,7 +12,6 @@ body {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 600px;
   margin-bottom: 20px;
 }
 
@@ -50,7 +27,7 @@ body {
   padding: 10px 20px;
   border-radius: var(--border-radius);
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s;
 }
 
 .refresh-button:hover {
@@ -58,29 +35,28 @@ body {
 }
 
 .error {
-  color: #ff0000;
+  color: var(--error-color);
   margin-top: 10px;
   font-size: 0.875rem;
 }
 
-/* Table Styling */
 .notes-table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 10px;
   background-color: #fff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
   border-radius: var(--border-radius);
   overflow: hidden;
 }
 
-.notes-table th, .notes-table td {
+.notes-table th,
+.notes-table td {
   padding: 12px;
   text-align: left;
 }
 
 .notes-table th {
-  background-color: var(--table-header-bg);
+  background-color: #f4f4f4;
   font-weight: bold;
 }
 
@@ -88,12 +64,11 @@ body {
   background-color: #f9f9f9;
 }
 
-.strikethrough {
+.strikethrough td {
   text-decoration: line-through;
   color: #999;
 }
 
-/* Button Styles */
 button {
   display: inline-flex;
   align-items: center;
@@ -104,41 +79,18 @@ button {
   border-radius: 3px;
   border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition: background-color 0.3s;
 }
 
-button:hover {
-  transform: translateY(-2px);
-}
+.edit-button { background-color: var(--primary-color); color: #fff; }
+.edit-button:hover { background-color: var(--primary-hover-color); }
 
-.edit-button {
-  background-color: var(--primary-color);
-  color: white;
-}
+.delete-button { background-color: var(--delete-color); color: #fff; }
+.delete-button:hover { background-color: var(--delete-hover-color); }
 
-.edit-button:hover {
-  background-color: var(--primary-hover-color);
-}
+.strike-through-button { background-color: var(--warn-color); color: #000; }
+.strike-through-button:hover { background-color: var(--warn-hover-color); }
 
-.delete-button {
-  background-color: var(--delete-color);
-  color: white;
-}
-
-.delete-button:hover {
-  background-color: var(--delete-hover-color);
-}
-
-.strike-through-button {
-  background-color: var(--warn-color);
-  color: black;
-}
-
-.strike-through-button:hover {
-  background-color: var(--warn-hover-color);
-}
-
-/* Responsive Table */
 @media (max-width: 768px) {
   .notes-table,
   .notes-table thead,
@@ -149,9 +101,7 @@ button:hover {
     display: block;
   }
 
-  .notes-table thead {
-    display: none;
-  }
+  .notes-table thead { display: none; }
 
   .notes-table tr {
     margin-bottom: 15px;
